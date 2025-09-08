@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Om mig – [Ditt namn]</title>
+  <!-- Valfri font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    main.grid { 
+  display: grid; 
+  grid-template-columns: 2fr 1fr; 
+  gap: 28px; 
+}
+
+@media (max-width: 800px) {
+  main.grid { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+    :root {
+      --bg: #0b0f14;
+      --text: #eaf0f6;
+      --muted: #94a3b8;
+      --brand: #3b82f6;
+      --card: #11161d;
+      --radius: 18px;
+      --max-w: 1100px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f9fc;
+        --text: #0b1220;
+        --muted: #5b6472;
+        --brand: #2563eb;
+        --card: #ffffff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 22px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 10px 14px;
+      background: var(--brand);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.15);
+    }
+
+    main.grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr; /* två kolumner */
+      gap: 28px;
+    }
+    @media (max-width: 800px) {
+      main.grid { grid-template-columns: 1fr; } /* stapla på mobil */
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px clamp(16px, 2vw, 24px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.15);
+    }
+    .section-card h2 {
+      margin-top: 0;
+      font-size: clamp(20px, 2.6vw, 28px);
+    }
+
+    ul.hobbies {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    figure.portrait { margin: 0; }
+    figure.portrait img {
+      display: block;
+      width: 100%;
+      height: auto; /* gör bilden responsiv */
+      border-radius: var(--radius);
+    }
+    figure.portrait figcaption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer.site-footer {
+      padding: 24px 0 8px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Tillgängligt fokus */
+    :focus-visible {
+      outline: 2px dashed var(--brand);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header" role="banner">
+      <h1>Hej! Jag är [Ditt namn]</h1>
+      <a class="button" href="mailto:du@example.com">Kontakta mig</a>
+    </header>
+
+    <main class="grid" id="content" role="main">
+      <section class="section-card" aria-labelledby="om-mig">
+        <h2 id="om-mig">Om mig & hobbys</h2>
+        <p>Jag är [kort beskrivning]. Här är några saker jag gillar att göra:</p>
+        <ul class="hobbies">
+          <li>Fotografering</li>
+          <li>Klättring</li>
+          <li>Matlagning</li>
+          <li>Spela gitarr</li>
+        </ul>
+      </section>
+
+      <aside class="section-card" aria-labelledby="bild">
+        <h2 id="bild">Bild</h2>
+        <figure class="portrait">
+          <img src="bild.jpg" alt="Porträtt på [Ditt namn] i naturen med ett leende" />
+          <figcaption>Byt ut <code>bild.jpg</code> mot din egen bild.</figcaption>
+        </figure>
+      </aside>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      © <span id="year"></span> [Ditt namn]
+    </footer>
+  </div>
+  <script>
+    // Sätter året i footern
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
